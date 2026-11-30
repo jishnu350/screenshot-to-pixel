@@ -1,4 +1,5 @@
 <!-- LOVABLE:BEGIN -->
+
 > [!IMPORTANT]
 > This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
 > published git history — force pushing, or rebasing/amending/squashing commits
@@ -27,4 +28,12 @@ use the editor.
   `LOVABLE_API_KEY`. When Lovable does not provide one, users can bring their
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
+
 <!-- LOVABLE:END -->
+
+## Portfolio architecture
+
+- Use the root shell for shared navigation and footer, and give each named portfolio section a separate route with page-specific metadata; this preserves accessible navigation and shareable pages.
+- Keep shared presentation, draft project definitions, and editable skill defaults in the portfolio module; this keeps content consistent without implying unverified credentials.
+- Skill edits are session-only preview state until persistence is explicitly connected; do not imply edits are published or saved.
+- Contact must never report successful delivery until a real delivery mechanism is configured; pending contact data is displayed explicitly.
