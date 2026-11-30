@@ -3,6 +3,7 @@ import { useState } from "react";
 import { Pencil, Check, Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PageIntro, portfolioHead, skillItems } from "@/components/portfolio/shared";
+import { reportConfirmedSkills } from "@/components/portfolio/retail-project";
 export const Route = createFileRoute("/skills")({
   head: () =>
     portfolioHead(
@@ -14,7 +15,7 @@ export const Route = createFileRoute("/skills")({
 function Skills() {
   const [editing, setEditing] = useState(false);
   const [items, setItems] = useState(skillItems);
-  const [confirmed, setConfirmed] = useState<string[]>([]);
+  const [confirmed, setConfirmed] = useState<string[]>(reportConfirmedSkills);
   const [newSkill, setNewSkill] = useState("");
   return (
     <>

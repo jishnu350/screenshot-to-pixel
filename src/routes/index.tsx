@@ -124,7 +124,7 @@ function Index() {
               Ideas in motion<span className="text-primary">.</span>
             </h2>
             <p className="section-subtitle text-xs">
-              A glimpse of what’s possible. Concept previews, with real projects coming soon.
+              Retail insights, predictive modeling, and thoughtful interface concepts.
             </p>
           </div>
           <Button asChild variant="ghost">

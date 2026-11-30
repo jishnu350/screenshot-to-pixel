@@ -17,6 +17,7 @@ import {
   Laptop,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { retailProject } from "./retail-project";
 export const links = [
   { to: "/" as const, label: "Home" },
   { to: "/about" as const, label: "About" },
@@ -141,14 +142,7 @@ export function PageIntro({
   );
 }
 export const projects = [
-  {
-    id: "analytics",
-    title: "Pulse Analytics",
-    description:
-      "A fresh perspective on data. An exploration of clear insights and intuitive dashboards.",
-    tags: ["Dashboard", "Web application"],
-    kind: "analytics",
-  },
+  retailProject,
   {
     id: "commerce",
     title: "Forma Store",
@@ -167,6 +161,17 @@ export const projects = [
   },
 ];
 export function ProjectArt({ kind }: { kind: string }) {
+  if (kind === "retail")
+    return (
+      <img
+        src={retailProject.imageUrl}
+        alt="Indian Retail Sales Analytics report: business dashboard KPIs"
+        width={1366}
+        height={768}
+        loading="lazy"
+        className="w-full aspect-video object-contain bg-secondary"
+      />
+    );
   return (
     <div className={`project-art ${kind}`}>
       <div className="mock-window">
@@ -259,7 +264,9 @@ export function ProjectCards() {
           <div className="project-info">
             <div className="project-top">
               <h3>{p.title}</h3>
-              <span className="draft-label">Concept</span>
+              <span className="draft-label">
+                {p.kind === "retail" ? "Data science" : "Concept"}
+              </span>
             </div>
             <p>{p.description}</p>
             <div className="tags">
@@ -271,11 +278,11 @@ export function ProjectCards() {
             </div>
             <div className="project-links">
               <Button size="sm" variant="ghost" disabled title="Repository not yet provided">
-                <Github /> Repository pending
+                <Github /> GitHub pending
               </Button>
               <Button asChild variant="ghost" size="sm">
                 <Link to="/projects" search={{ preview: p.id }}>
-                  Preview <ArrowUpRight />
+                  {p.kind === "retail" ? "View project" : "Preview"} <ArrowUpRight />
                 </Link>
               </Button>
             </div>
@@ -286,6 +293,9 @@ export function ProjectCards() {
   );
 }
 export const skillItems = [
+  { name: "Streamlit", category: "Interactive data applications", icon: Layers },
+  { name: "Exploratory Data Analysis", category: "Retail analytics", icon: BarChart3 },
+  { name: "Machine Learning", category: "Predictive modeling", icon: Code2 },
   { name: "HTML & CSS", category: "Web foundations", icon: Code2 },
   { name: "JavaScript", category: "Programming language", icon: Code2 },
   { name: "React.js", category: "Frontend development", icon: Layers },
