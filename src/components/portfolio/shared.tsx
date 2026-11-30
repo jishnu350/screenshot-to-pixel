@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { retailProject } from "./retail-project";
+import { contactEmail } from "./contact-details";
 export const links = [
   { to: "/" as const, label: "Home" },
   { to: "/about" as const, label: "About" },
@@ -95,9 +96,9 @@ export function Socials() {
         </Link>
       </Button>
       <Button asChild variant="ghost" size="icon" title="Contact Jishnu">
-        <Link to="/contact" aria-label="Email Jishnu">
+        <a href={`mailto:${contactEmail}`} aria-label="Email Jishnu">
           <Mail />
-        </Link>
+        </a>
       </Button>
     </>
   );

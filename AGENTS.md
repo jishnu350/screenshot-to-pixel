@@ -37,4 +37,5 @@ use the editor.
 - Keep shared presentation, draft project definitions, and editable skill defaults in the portfolio module; this keeps content consistent without implying unverified credentials.
 - Skill edits are session-only preview state until persistence is explicitly connected; do not imply edits are published or saved.
 - Contact must never report successful delivery until a real delivery mechanism is configured; pending contact data is displayed explicitly.
+- Use the shared contact-details module for the public email and encoded mailto messages; visitors send through their own email app, so the website never claims delivery.
 - Keep report-backed project data and supported skills in a browser-safe content module, and distinguish R² from classification accuracy; this preserves factual interpretation across portfolio views.
