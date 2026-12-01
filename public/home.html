@@ -1,0 +1,2612 @@
+<!DOCTYPE html>
+<html lang="en" class="js-anim">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>JISHNU — Field System 08 | Software Developer Portfolio</title>
+  <meta name="description" content="Software Developer. Python & AI. Full-stack web development, data analytics, and machine learning portfolio for Jishnu." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,900&family=JetBrains+Mono:wght@500;700&family=Silkscreen&family=Sora:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #E6E8EA;
+      --soft: #CBD7D7;
+      --mid: #4D4A4E;
+      --ink: #111012;
+      --red: #E0313F;
+      --panel: #1B1C1F;
+      --light-panel-text: #E9EAEC;
+
+      /* Portfolio dark theme tokens */
+      --pf-bg: #0B0F17;
+      --pf-surface: #111827;
+      --pf-surface-2: #162032;
+      --pf-border: rgba(148, 163, 184, 0.16);
+      --pf-text: #F1F5F9;
+      --pf-muted: #94A3B8;
+      --pf-accent: #38BDF8;
+      --pf-accent-2: #10B981;
+
+      /* Scaling vars */
+      --s: 1;
+      --fx: 0px;
+      --fy: 0px;
+      --k: 1;
+      --clx: 0px;
+      --crx: 0px;
+      --tagx: 0px;
+      --colw: 280px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Sora', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--pf-bg);
+      color: var(--pf-text);
+      overflow-x: clip;
+    }
+
+    /* ==================== ONE-SCREEN UNMASK HERO ==================== */
+    .hero-viewport {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      min-height: 320px;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    #stage {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      touch-action: none;
+      cursor: crosshair;
+      background: var(--bg);
+    }
+
+    #frame {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1440px;
+      height: 900px;
+      transform-origin: 0 0;
+      transform: translate(var(--fx), var(--fy)) scale(var(--s));
+      will-change: transform;
+    }
+
+    /* 5.1 Contour texture */
+    .tex {
+      position: absolute;
+      inset: -24px;
+      pointer-events: none;
+      opacity: 0.6;
+      -webkit-mask-image: radial-gradient(ellipse 48% 58% at 50% 46%, transparent 35%, #000 80%);
+      mask-image: radial-gradient(ellipse 48% 58% at 50% 46%, transparent 35%, #000 80%);
+      transition: opacity 0.4s ease;
+    }
+
+    .tex img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    /* 5.2 Chevrons */
+    .chev-svg {
+      position: absolute;
+      inset: 0;
+      width: 1440px;
+      height: 900px;
+      overflow: visible;
+      pointer-events: none;
+    }
+
+    #chevTR {
+      fill: var(--red);
+      transform: translateX(var(--crx));
+    }
+
+    #chevL {
+      fill: var(--red);
+      transform: translateX(var(--clx));
+    }
+
+    .tier-s #chevTR,
+    .tier-p #chevTR {
+      clip-path: inset(0 -2000px -2000px -2000px);
+    }
+
+    /* 5.3 Wordmark */
+    #wm {
+      position: absolute;
+      left: 70px;
+      top: 96px;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .wm-layer {
+      position: relative;
+    }
+
+    .wm-type {
+      font-family: 'Archivo', sans-serif;
+      font-variation-settings: "wdth" 125, "wght" 900;
+      font-weight: 900;
+      font-size: 326px;
+      line-height: 1;
+      letter-spacing: -0.012em;
+      color: var(--ink);
+      white-space: nowrap;
+      display: block;
+    }
+
+    .wm-type.slice {
+      position: absolute;
+      left: 0;
+      top: 0;
+    }
+
+    /* Frosted glass panels inside wordmark */
+    .glass {
+      position: absolute;
+      background: rgba(232, 234, 236, 0.34);
+      backdrop-filter: blur(11px) saturate(110%);
+      -webkit-backdrop-filter: blur(11px) saturate(110%);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      pointer-events: none;
+    }
+
+    .g1 {
+      left: 0.07em;
+      top: 0.626em;
+      width: 1.03em;
+      height: 0.26em;
+      border-right: none;
+      -webkit-mask-image: linear-gradient(90deg, #000 80%, transparent);
+      mask-image: linear-gradient(90deg, #000 80%, transparent);
+    }
+
+    .g2 {
+      left: 2.975em;
+      top: 0.574em;
+      width: 0.859em;
+      height: 0.49em;
+      clip-path: polygon(0.11em 0, 100% 0, 100% 100%, 0 100%, 0 0.11em);
+    }
+
+    .g2::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.95);
+      border-left: 1px solid rgba(255, 255, 255, 0.95);
+      pointer-events: none;
+    }
+
+    .g2-hatch {
+      position: absolute;
+      right: 0.045em;
+      top: 0.04em;
+      width: 0.028em;
+      height: 0.42em;
+      background: repeating-linear-gradient(
+        -45deg,
+        rgba(255, 255, 255, 0.95) 0 2px,
+        transparent 2px 6px
+      );
+      pointer-events: none;
+    }
+
+    /* 5.4 Model */
+    #model {
+      position: absolute;
+      left: 0;
+      top: -28px;
+      width: 1440px;
+      height: 956px;
+      pointer-events: none;
+    }
+
+    #model img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+    }
+
+    #model canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
+    }
+
+    #model.gl canvas {
+      opacity: 1;
+    }
+
+    #model.gl img {
+      opacity: 0;
+    }
+
+    /* 5.5 Decorative SVG */
+    #deco {
+      position: absolute;
+      inset: 0;
+      width: 1440px;
+      height: 900px;
+      pointer-events: none;
+    }
+
+    .deco-tag-lines {
+      transform: translateX(var(--tagx));
+    }
+
+    /* 5.6 Kit tags & brackets */
+    #tags {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .tag-group {
+      transform: translateX(var(--tagx));
+    }
+
+    .kit-tag {
+      position: absolute;
+      background: var(--red);
+      color: #FFFFFF;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      font-size: max(11px, calc(11px / var(--s)));
+      height: max(21px, calc(22px / var(--s)));
+      line-height: max(21px, calc(22px / var(--s)));
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      padding: 0 0.64em;
+      white-space: nowrap;
+      clip-path: polygon(
+        0 0,
+        calc(100% - 5px) 0,
+        100% 5px,
+        100% 100%,
+        5px 100%,
+        0 calc(100% - 5px)
+      );
+      pointer-events: auto;
+      cursor: pointer;
+    }
+
+    .tag-trk-01 {
+      left: 288px;
+      top: 401px;
+    }
+
+    .tag-trk-02 {
+      left: 262px;
+      top: 455px;
+    }
+
+    .corner-bracket {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-color: var(--mid);
+      border-style: solid;
+      border-width: 0;
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    .cb-tl-1 { left: 281px; top: 393px; border-top-width: 1px; border-left-width: 1px; }
+    .cb-br-1 { left: 396px; top: 419px; border-bottom-width: 1px; border-right-width: 1px; }
+    .cb-tl-2 { left: 255px; top: 447px; border-top-width: 1px; border-left-width: 1px; }
+    .cb-br-2 { left: 423px; top: 473px; border-bottom-width: 1px; border-right-width: 1px; }
+
+    .hide-tags-on-narrow #tags,
+    .hide-tags-on-narrow .deco-tag-lines {
+      display: none;
+    }
+
+    /* 5.7 Viewport HUD Header */
+    .hud-logo {
+      position: fixed;
+      left: max(16px, calc(38px * var(--k)));
+      top: max(14px, calc(22px * var(--k)));
+      width: max(44px, calc(62px * var(--k)));
+      height: max(24px, calc(24px * var(--k)));
+      min-width: 24px;
+      min-height: 24px;
+      background: var(--panel);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      z-index: 20;
+      text-decoration: none;
+      clip-path: polygon(
+        0 0,
+        calc(100% - 5px) 0,
+        100% 5px,
+        100% 100%,
+        5px 100%,
+        0 calc(100% - 5px)
+      );
+    }
+
+    .hud-logo-bar {
+      width: 5px;
+      height: 9px;
+      background: var(--red);
+      transform: skewX(-20deg);
+      display: block;
+    }
+
+    .hud-nav {
+      position: fixed;
+      top: max(12px, calc(18px * var(--k)));
+      left: 50%;
+      transform: translateX(-50%);
+      height: max(28px, calc(32px * var(--k)));
+      min-height: 24px;
+      padding: 0 max(14px, calc(22px * var(--k)));
+      display: flex;
+      align-items: center;
+      gap: max(18px, calc(44px * var(--k)));
+      background: rgba(240, 241, 242, 0.55);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(17, 16, 18, 0.16);
+      border-radius: 0 0 8px 8px;
+      z-index: 20;
+    }
+
+    .tier-p .hud-nav {
+      left: auto;
+      right: 16px;
+      transform: none;
+      border-radius: 8px;
+      gap: 16px;
+    }
+
+    .hud-nav a {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 500;
+      font-size: max(11px, calc(10px * var(--k)));
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--ink);
+      padding: 7px 0;
+      min-height: 24px;
+      display: inline-flex;
+      align-items: center;
+      transition: color 0.18s ease;
+    }
+
+    .hud-nav a:hover {
+      color: var(--red);
+    }
+
+    /* 5.8 Copy card */
+    .card {
+      position: fixed;
+      right: max(16px, calc(42px * var(--k)));
+      bottom: max(16px, calc(67px * var(--k)));
+      width: min(calc(100vw - 32px), max(250px, calc(435px * var(--k))));
+      padding: max(14px, calc(31px * var(--k))) max(14px, calc(24px * var(--k))) max(16px, calc(55px * var(--k))) max(16px, calc(37px * var(--k)));
+      background: rgba(236, 238, 240, 0.5);
+      backdrop-filter: blur(16px) saturate(120%);
+      -webkit-backdrop-filter: blur(16px) saturate(120%);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      color: var(--ink);
+      clip-path: polygon(
+        14px 0,
+        100% 0,
+        100% calc(100% - 14px),
+        calc(100% - 14px) 100%,
+        0 100%,
+        0 14px
+      );
+      z-index: 15;
+    }
+
+    .card-eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 500;
+      font-size: max(11px, calc(10.5px * var(--k)));
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--mid);
+      margin-bottom: max(8px, calc(10px * var(--k)));
+    }
+
+    .card-headline {
+      font-family: 'Sora', sans-serif;
+      font-weight: 600;
+      font-size: max(17px, calc(33px * var(--k)));
+      line-height: 1.09;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    .tier-s .card-headline {
+      font-size: 16px;
+    }
+
+    .card-crosshair {
+      position: absolute;
+      top: max(12px, calc(20px * var(--k)));
+      right: max(12px, calc(20px * var(--k)));
+      width: max(16px, calc(24px * var(--k)));
+      height: max(16px, calc(24px * var(--k)));
+      color: var(--mid);
+      pointer-events: none;
+    }
+
+    /* 5.9 Hint panel */
+    .hint {
+      position: fixed;
+      left: max(16px, calc(40px * var(--k)));
+      bottom: max(16px, calc(55px * var(--k)));
+      width: max-content;
+      min-width: min(calc(100vw - 32px), calc(418px * var(--k)));
+      max-width: calc(100vw - 32px);
+      background: var(--panel);
+      color: var(--light-panel-text);
+      padding: max(10px, calc(20px * var(--k))) max(14px, calc(20px * var(--k))) max(10px, calc(20px * var(--k))) max(34px, calc(56px * var(--k)));
+      clip-path: polygon(
+        12px 0,
+        100% 0,
+        100% calc(100% - 12px),
+        calc(100% - 12px) 100%,
+        0 100%,
+        0 12px
+      );
+      z-index: 15;
+    }
+
+    .hint-hatch {
+      position: absolute;
+      left: max(12px, calc(18px * var(--k)));
+      top: 8px;
+      bottom: 8px;
+      width: max(8px, calc(12px * var(--k)));
+      background: repeating-linear-gradient(
+        -45deg,
+        var(--light-panel-text) 0 2px,
+        transparent 2px 5px
+      );
+      opacity: 0.85;
+    }
+
+    .hint-lines {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 500;
+      font-size: max(11px, calc(10.5px * var(--k)));
+      line-height: 1.7;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .hint-scroll-link {
+      color: var(--light-panel-text);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(233, 234, 236, 0.35);
+      display: inline-block;
+      margin-top: 2px;
+      min-height: 24px;
+      line-height: 24px;
+    }
+
+    .hint-scroll-link:hover {
+      color: var(--red);
+      border-color: var(--red);
+    }
+
+    @media (max-width: 420px) {
+      .hint-lines {
+        white-space: normal;
+      }
+    }
+
+    .tier-s .hint-lines {
+      white-space: normal;
+    }
+
+    /* Tier S & P HUD overrides */
+    .tier-s .card {
+      left: 16px;
+      right: auto;
+      top: 56px;
+      bottom: auto;
+      width: var(--colw);
+    }
+
+    .tier-s .hint {
+      left: 16px;
+      right: auto;
+      top: auto;
+      bottom: 14px;
+      width: var(--colw);
+      min-width: 0;
+    }
+
+    .tier-p .card {
+      left: 16px;
+      right: 16px;
+      top: 64px;
+      bottom: auto;
+      width: auto;
+    }
+
+    .tier-p .hint {
+      left: 16px;
+      right: 16px;
+      top: calc(var(--stack-top, 190px));
+      bottom: auto;
+      width: auto;
+      min-width: 0;
+    }
+
+    /* 5.10 Hover tip & Spec card */
+    #tip {
+      position: fixed;
+      left: 0;
+      top: 0;
+      z-index: 40;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.16s ease;
+      font-family: 'JetBrains Mono', monospace;
+      text-transform: uppercase;
+    }
+
+    #tip.visible {
+      opacity: 1;
+    }
+
+    .tip-piece {
+      background: var(--red);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      padding: 5px 8px;
+      display: inline-block;
+    }
+
+    .tip-sub {
+      background: var(--panel);
+      color: var(--light-panel-text);
+      font-weight: 500;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      padding: 5px 8px;
+      margin-top: 2px;
+      display: block;
+    }
+
+    .tip-sub span {
+      color: var(--red);
+      font-weight: 700;
+    }
+
+    #spec {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 260px;
+      background: var(--panel);
+      color: var(--light-panel-text);
+      padding: 16px 18px;
+      z-index: 45;
+      clip-path: polygon(
+        12px 0,
+        100% 0,
+        100% calc(100% - 12px),
+        calc(100% - 12px) 100%,
+        0 100%,
+        0 12px
+      );
+      opacity: 0;
+      transform: translateY(6px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    #spec.open {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .spec-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-right: 28px;
+      margin-bottom: 12px;
+    }
+
+    .spec-sq {
+      width: 8px;
+      height: 8px;
+      background: var(--red);
+      flex: 0 0 8px;
+    }
+
+    .spec-title {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .spec-close {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 28px;
+      height: 28px;
+      min-width: 24px;
+      min-height: 24px;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: var(--light-panel-text);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .spec-close:hover {
+      border-color: var(--red);
+      color: var(--red);
+    }
+
+    .spec-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .spec-list li {
+      font-size: 11px;
+      line-height: 1.5;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 9px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    /* Loader (#ld) */
+    #ld {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      overflow: hidden;
+      pointer-events: auto;
+    }
+
+    #ld.gone {
+      display: none;
+    }
+
+    .ld-strips {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .ld-strip {
+      flex: 1 1 0;
+      width: 100%;
+      background: #09090A;
+      transition: transform 0.26s cubic-bezier(0.7, 0, 0.3, 1);
+      will-change: transform;
+    }
+
+    .ld-word-wrap {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      transition: opacity 0.075s linear;
+    }
+
+    .ld-word {
+      font-family: 'Silkscreen', monospace;
+      font-size: clamp(34px, 6vw, 72px);
+      letter-spacing: 0.06em;
+      color: var(--red);
+      display: flex;
+      position: relative;
+    }
+
+    .ld-char {
+      position: relative;
+      display: inline-block;
+      opacity: 0;
+    }
+
+    .ld-char.flicker {
+      animation: charFlicker 0.2s steps(4) forwards;
+    }
+
+    .ld-char.first-char .ghost {
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: rgba(224, 49, 63, 0.35);
+      transform: translate(-0.32em, -0.18em);
+      pointer-events: none;
+    }
+
+    .ld-char.jump {
+      transform: translate(-6px, -4px);
+    }
+
+    @keyframes charFlicker {
+      0% { opacity: 0; }
+      30% { opacity: 1; }
+      50% { opacity: 0.2; }
+      100% { opacity: 1; }
+    }
+
+    .ld-bar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 3px;
+      background: var(--red);
+      transform-origin: left center;
+      transform: scaleX(0);
+      transition: transform 0.42s cubic-bezier(0.3, 0.6, 0.3, 1), opacity 0.075s linear;
+    }
+
+    .ld-bar.fast-finish {
+      transition: transform 0.09s linear, opacity 0.075s linear;
+      transform: scaleX(1);
+    }
+
+    /* Opening reveal states */
+    html.js-anim .rv {
+      opacity: 0;
+    }
+
+    html.done .rv {
+      opacity: 1;
+    }
+
+    .anim-slice-in {
+      animation: sliceIn 0.36s steps(5) forwards;
+    }
+
+    @keyframes sliceIn {
+      0% { opacity: 0; transform: translateX(var(--slice-from, 60px)); }
+      60% { opacity: 1; transform: translateX(calc(var(--slice-from, 60px) * -0.25)); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+
+    .anim-model-in {
+      animation: modelIn 0.42s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+    }
+
+    @keyframes modelIn {
+      0% { opacity: 0; filter: brightness(1.9) contrast(0.6); }
+      100% { opacity: 1; filter: brightness(1) contrast(1); }
+    }
+
+    .anim-chev-l {
+      animation: chevL 0.52s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    }
+
+    @keyframes chevL {
+      0% { opacity: 0; transform: translate(calc(var(--clx) - 420px), 0); }
+      100% { opacity: 1; transform: translate(var(--clx), 0); }
+    }
+
+    .anim-chev-r {
+      animation: chevR 0.52s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    }
+
+    @keyframes chevR {
+      0% { opacity: 0; transform: translate(calc(var(--crx) + 420px), 0); }
+      100% { opacity: 1; transform: translate(var(--crx), 0); }
+    }
+
+    .anim-hud-up {
+      animation: hudUp 0.9s cubic-bezier(0.16, 0.84, 0.24, 1) forwards;
+    }
+
+    @keyframes hudUp {
+      0% { opacity: 0; transform: translateY(var(--hud-dy, 8px)); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .anim-fade-only {
+      animation: fadeOnly 0.9s cubic-bezier(0.16, 0.84, 0.24, 1) forwards;
+    }
+
+    @keyframes fadeOnly {
+      0% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+
+    /* ==================== PORTFOLIO SECTIONS ==================== */
+    .portfolio-body {
+      background: var(--pf-bg);
+      color: var(--pf-text);
+      position: relative;
+      z-index: 5;
+    }
+
+    .pf-nav {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(11, 15, 23, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--pf-border);
+    }
+
+    .pf-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .pf-nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      gap: 16px;
+    }
+
+    .pf-brand {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: 0.08em;
+      color: var(--pf-text);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pf-brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--pf-accent);
+      box-shadow: 0 0 12px var(--pf-accent);
+    }
+
+    .pf-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pf-links a {
+      color: var(--pf-muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 8px 12px;
+      border-radius: 8px;
+      transition: color 0.18s ease, background 0.18s ease;
+    }
+
+    .pf-links a:hover {
+      color: var(--pf-text);
+      background: rgba(56, 189, 248, 0.08);
+    }
+
+    .pf-hero-banner {
+      padding: 88px 0 64px;
+      border-bottom: 1px solid var(--pf-border);
+      background:
+        radial-gradient(circle at 80% 20%, rgba(56, 189, 248, 0.12), transparent 45%),
+        radial-gradient(circle at 20% 80%, rgba(16, 185, 129, 0.08), transparent 45%);
+    }
+
+    .pf-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--pf-accent);
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+
+    .pf-h1 {
+      font-size: clamp(32px, 5vw, 54px);
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      margin: 0 0 18px;
+      max-width: 18ch;
+    }
+
+    .pf-h1 span {
+      background: linear-gradient(90deg, var(--pf-accent), var(--pf-accent-2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .pf-lead {
+      font-size: 17px;
+      line-height: 1.65;
+      color: var(--pf-muted);
+      max-width: 64ch;
+      margin: 0 0 28px;
+    }
+
+    .pf-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 14px;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.15s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .btn-primary {
+      background: var(--pf-accent);
+      color: #06101C;
+    }
+
+    .btn-primary:hover {
+      background: #7DD3FC;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--pf-surface);
+      color: var(--pf-text);
+      border-color: var(--pf-border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--pf-accent-2);
+      color: var(--pf-accent-2);
+    }
+
+    section.pf-section {
+      padding: 76px 0;
+      border-bottom: 1px solid var(--pf-border);
+    }
+
+    .pf-sec-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--pf-accent-2);
+      margin-bottom: 8px;
+    }
+
+    .pf-sec-title {
+      font-size: clamp(24px, 3vw, 34px);
+      margin: 0 0 24px;
+      letter-spacing: -0.02em;
+    }
+
+    .pf-card {
+      background: var(--pf-surface);
+      border: 1px solid var(--pf-border);
+      border-radius: 14px;
+      padding: 24px;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+
+    .skill-cat-title {
+      font-size: 16px;
+      font-weight: 600;
+      margin: 0 0 14px;
+      color: var(--pf-accent);
+    }
+
+    .badge-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: var(--pf-surface-2);
+      color: var(--pf-text);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .project-title {
+      font-size: 19px;
+      margin: 0 0 10px;
+    }
+
+    .project-desc {
+      color: var(--pf-muted);
+      font-size: 14.5px;
+      line-height: 1.6;
+      margin: 0 0 14px;
+    }
+
+    .project-metrics {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--pf-accent-2);
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.2);
+      padding: 8px 10px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+    }
+
+    .project-links {
+      display: flex;
+      gap: 12px;
+      margin-top: auto;
+    }
+
+    .project-links a {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--pf-accent);
+      text-decoration: none;
+    }
+
+    .project-links a:hover {
+      text-decoration: underline;
+    }
+
+    .exp-role {
+      font-size: 19px;
+      margin: 0 0 6px;
+    }
+
+    .exp-meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.5px;
+      color: var(--pf-accent);
+      margin-bottom: 14px;
+    }
+
+    .exp-list {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--pf-muted);
+      line-height: 1.65;
+      font-size: 15px;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .form-field label {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--pf-muted);
+    }
+
+    .form-field input,
+    .form-field textarea {
+      background: var(--pf-surface-2);
+      border: 1px solid var(--pf-border);
+      border-radius: 10px;
+      padding: 11px 13px;
+      color: var(--pf-text);
+      font-family: inherit;
+      font-size: 14px;
+    }
+
+    .form-field input:focus,
+    .form-field textarea:focus {
+      outline: 2px solid rgba(56, 189, 248, 0.45);
+      border-color: var(--pf-accent);
+    }
+
+    .social-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .social-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--pf-surface-2);
+      border: 1px solid var(--pf-border);
+      color: var(--pf-text);
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .social-link:hover {
+      border-color: var(--pf-accent);
+    }
+
+    .pf-footer {
+      padding: 28px 0;
+      text-align: center;
+      color: var(--pf-muted);
+      font-size: 13px;
+    }
+
+    /* ==================== REDUCED MOTION ==================== */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      #ld {
+        display: none !important;
+      }
+      html.js-anim .rv,
+      .rv {
+        opacity: 1 !important;
+        animation: none !important;
+        transition: none !important;
+      }
+      #tip,
+      #spec,
+      .hud-nav a,
+      .btn-primary,
+      .btn-secondary {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Opening Loader -->
+  <div id="ld" aria-hidden="true">
+    <div class="ld-strips" id="ldStrips"></div>
+    <div class="ld-word-wrap" id="ldWordWrap">
+      <div class="ld-word" id="ldWord"></div>
+    </div>
+    <div class="ld-bar" id="ldBar"></div>
+  </div>
+
+  <!-- Viewport HUD -->
+  <a href="./" class="hud-logo rv" aria-label="JISHNU home" data-hud="logo">
+    <span class="hud-logo-bar"></span>
+    <span class="hud-logo-bar"></span>
+    <span class="hud-logo-bar"></span>
+  </a>
+
+  <nav class="hud-nav rv" aria-label="Primary hero navigation" data-hud="nav">
+    <a href="#home">Shop</a>
+    <a href="#projects">Tech</a>
+    <a href="#about">Journal</a>
+  </nav>
+
+  <!-- One-Screen Unmask Trail Hero (#home) -->
+  <section id="home" class="hero-viewport" aria-label="JISHNU Hero">
+    <div id="stage" aria-label="Software Developer, Python & AI">
+      <div id="frame">
+        <!-- 5.1 Contour texture -->
+        <div class="tex rv" data-parallax="tex" data-hud="deco">
+          <img id="contourImg" alt="" aria-hidden="true" />
+        </div>
+
+        <!-- 5.2 Chevrons -->
+        <svg class="chev-svg" viewBox="0 0 1440 900" aria-hidden="true">
+          <polygon id="chevTR" class="rv" data-parallax="chev" data-hud="deco" points="560,-400 723,-400 1515,195 1352,195"></polygon>
+          <polygon id="chevL" class="rv" data-parallax="chev" data-hud="deco" points="-54,462 101,462 281,642 281,660 -60,926 -60,792 134,636"></polygon>
+        </svg>
+
+        <!-- 5.3 Wordmark -->
+        <div id="wm" data-parallax="wm">
+          <div class="wm-layer" id="wmSolidWrap">
+            <span class="wm-type band rv" data-hud="wmSolid">JISHNU</span>
+            <div class="glass g1 rv" data-parallax="glass" data-hud="g1"></div>
+            <div class="glass g2 rv" data-parallax="glass" data-hud="g2">
+              <span class="g2-hatch"></span>
+            </div>
+          </div>
+          <div class="wm-layer" id="wmSlices"></div>
+        </div>
+
+        <!-- 5.4 Model -->
+        <div id="model" class="rv" data-hud="model">
+          <img
+            id="modelImgA"
+            alt="Model in a hooded rain shell, smoked visor and face mask, with a black sling bag"
+          />
+          <canvas id="modelCanvas"></canvas>
+        </div>
+
+        <!-- 5.5 Decorative SVG -->
+        <svg id="deco" class="rv" viewBox="0 0 1440 900" fill="none" stroke="#4D4A4E" data-parallax="deco" data-hud="deco" aria-hidden="true">
+          <g class="deco-tag-lines" stroke-width="1" stroke-opacity="0.75">
+            <path d="M403 411 H447 L527 448" vector-effect="non-scaling-stroke" />
+            <path d="M430 465 H462 L498 486" vector-effect="non-scaling-stroke" />
+          </g>
+          <line x1="282" y1="626" x2="462" y2="497" stroke-width="1" stroke-opacity="0.55" vector-effect="non-scaling-stroke" />
+          <!-- Crosshairs -->
+          <g stroke-width="1.2" stroke-opacity="0.8">
+            <circle cx="265" cy="83" r="7" vector-effect="non-scaling-stroke" />
+            <line x1="252" y1="83" x2="278" y2="83" vector-effect="non-scaling-stroke" />
+            <line x1="265" y1="70" x2="265" y2="96" vector-effect="non-scaling-stroke" />
+
+            <circle cx="980" cy="433" r="7" vector-effect="non-scaling-stroke" />
+            <line x1="967" y1="433" x2="993" y2="433" vector-effect="non-scaling-stroke" />
+            <line x1="980" y1="420" x2="980" y2="446" vector-effect="non-scaling-stroke" />
+
+            <circle cx="1188" cy="578" r="7" vector-effect="non-scaling-stroke" />
+            <line x1="1175" y1="578" x2="1201" y2="578" vector-effect="non-scaling-stroke" />
+            <line x1="1188" y1="565" x2="1188" y2="591" vector-effect="non-scaling-stroke" />
+          </g>
+        </svg>
+
+        <!-- 5.6 Kit tags & brackets -->
+        <div id="tags" data-parallax="tags">
+          <div class="tag-group">
+            <button type="button" class="kit-tag tag-trk-01 rv" data-piece="AI" data-hud="tag1">TRK 01 / HOOD</button>
+            <button type="button" class="kit-tag tag-trk-02 rv" data-piece="Data Science" data-hud="tag2">TRK 02 / SHELL + SLING</button>
+            <span class="corner-bracket cb-tl-1 rv" data-hud="brackets"></span>
+            <span class="corner-bracket cb-br-1 rv" data-hud="brackets"></span>
+            <span class="corner-bracket cb-tl-2 rv" data-hud="brackets"></span>
+            <span class="corner-bracket cb-br-2 rv" data-hud="brackets"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5.8 Copy card -->
+    <aside class="card rv" data-parallax="hud" data-hud="card" aria-label="Featured system summary">
+      <svg class="card-crosshair" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true">
+        <circle cx="12" cy="12" r="5" />
+        <line x1="12" y1="2" x2="12" y2="22" />
+        <line x1="2" y1="12" x2="22" y2="12" />
+      </svg>
+      <div class="card-eyebrow">Monsoon Commuter</div>
+      <h1 class="card-headline">Built for the downpour.<br>Worn every day.</h1>
+    </aside>
+
+    <!-- 5.9 Hint panel -->
+    <div class="hint rv" data-parallax="hud" data-hud="hint">
+      <div class="hint-hatch" aria-hidden="true"></div>
+      <div class="hint-lines">
+        <div>Hover to unmask / click a piece to view</div>
+        <a class="hint-scroll-link" href="#portfolio-main">Scroll ↓</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hover Tip & Spec Card -->
+  <div id="tip" role="tooltip">
+    <div class="tip-piece" id="tipPiece"></div>
+    <div class="tip-sub">CLICK TO VIEW <span>[SPECS]</span></div>
+  </div>
+
+  <div id="spec" role="dialog" aria-modal="false" aria-labelledby="specTitle">
+    <button type="button" class="spec-close" id="specClose" aria-label="Close specification card">×</button>
+    <div class="spec-header">
+      <span class="spec-sq" aria-hidden="true"></span>
+      <span class="spec-title" id="specTitle"></span>
+    </div>
+    <ul class="spec-list" id="specList"></ul>
+  </div>
+
+  <!-- ==================== PORTFOLIO CONTENT ==================== -->
+  <div id="portfolio-main" class="portfolio-body">
+    <header class="pf-nav">
+      <div class="pf-container pf-nav-inner">
+        <a href="#portfolio-hero" class="pf-brand">
+          <span class="pf-brand-dot"></span>
+          <span>JISHNU.DEV</span>
+        </a>
+        <nav class="pf-links" aria-label="Portfolio sections">
+          <a href="#portfolio-hero">Home</a>
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#projects">Projects</a>
+          <a href="#experience">Experience</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <section id="portfolio-hero" class="pf-hero-banner">
+      <div class="pf-container">
+        <div class="pf-pill">Full-Stack Web · Data Analytics · Machine Learning</div>
+        <h2 class="pf-h1">Hi, I'm Jishnu — <span>Software Developer</span></h2>
+        <p class="pf-lead">
+          Engineering scalable web applications and predictive machine learning systems that turn raw data into decisive products.
+        </p>
+        <div class="pf-cta-row">
+          <a href="#projects" class="btn-primary">View My Projects</a>
+          <a href="#contact" class="btn-secondary">Contact Me</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="pf-section">
+      <div class="pf-container">
+        <div class="pf-sec-label">01 / About Me</div>
+        <h2 class="pf-sec-title">Software Engineering Meets Data Intelligence</h2>
+        <div class="pf-card">
+          <p class="pf-lead" style="margin-bottom: 0; max-width: none;">
+            I’m Jishnu, a Software Developer focused on full-stack web and mobile engineering, database architecture, and applied machine learning. I enjoy taking ideas from clean data models and resilient backend APIs all the way to intuitive interfaces that solve real operational problems. Across my engineering work and full-stack development internship, I’ve built and tested production features, designed relational schemas in MySQL and SQLite, and developed applications using Python, JavaScript, TypeScript, React, React Native, and Node.js. On the analytics and ML side, I work with Pandas, Scikit-Learn, Streamlit, and Tableau to clean messy datasets, uncover behavioral trends, and deploy practical forecasting tools. Whether I’m optimizing a database query, shipping a responsive UI component, or validating a regression model on chronological data, I care deeply about maintainability, measurable outcomes, and clear communication.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="pf-section">
+      <div class="pf-container">
+        <div class="pf-sec-label">02 / Technical Skills</div>
+        <h2 class="pf-sec-title">Core Stack &amp; Tooling</h2>
+        <div class="skills-grid">
+          <div class="pf-card">
+            <h3 class="skill-cat-title">Languages</h3>
+            <div class="badge-wrap">
+              <span class="badge">Python</span>
+              <span class="badge">JavaScript</span>
+              <span class="badge">TypeScript</span>
+              <span class="badge">Java</span>
+              <span class="badge">C++</span>
+              <span class="badge">SQL</span>
+              <span class="badge">PHP</span>
+            </div>
+          </div>
+
+          <div class="pf-card">
+            <h3 class="skill-cat-title">Web &amp; Mobile</h3>
+            <div class="badge-wrap">
+              <span class="badge">React</span>
+              <span class="badge">React Native</span>
+              <span class="badge">Node.js</span>
+              <span class="badge">HTML5</span>
+              <span class="badge">CSS3</span>
+              <span class="badge">Streamlit</span>
+            </div>
+          </div>
+
+          <div class="pf-card">
+            <h3 class="skill-cat-title">Data &amp; Databases</h3>
+            <div class="badge-wrap">
+              <span class="badge">MySQL</span>
+              <span class="badge">SQLite</span>
+              <span class="badge">Pandas</span>
+              <span class="badge">Scikit-Learn</span>
+              <span class="badge">Tableau</span>
+            </div>
+          </div>
+
+          <div class="pf-card">
+            <h3 class="skill-cat-title">Tools</h3>
+            <div class="badge-wrap">
+              <span class="badge">Git</span>
+              <span class="badge">VS Code</span>
+              <span class="badge">MySQL Workbench</span>
+              <span class="badge">Excel</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="pf-section">
+      <div class="pf-container">
+        <div class="pf-sec-label">03 / Featured Projects</div>
+        <h2 class="pf-sec-title">Selected Builds &amp; Analytics</h2>
+        <div class="projects-grid">
+          <article class="pf-card project-card">
+            <div>
+              <h3 class="project-title">Indian Retail Sales Analytics &amp; ML Pipeline</h3>
+              <p class="project-desc">
+                End-to-end data preprocessing, exploratory analysis, chronological model evaluation, and an interactive Streamlit sales prediction app built in Python with Pandas and Scikit-Learn.
+              </p>
+              <div class="project-metrics">
+                R²: 0.8776 (87.76%) · MAE: ₹14,625.83 · RMSE: ₹44,465.71
+              </div>
+              <div class="badge-wrap">
+                <span class="badge">Python</span>
+                <span class="badge">Pandas</span>
+                <span class="badge">Scikit-Learn</span>
+                <span class="badge">Streamlit</span>
+              </div>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub Repo →</a>
+              <a href="#projects">Live Demo →</a>
+            </div>
+          </article>
+
+          <article class="pf-card project-card">
+            <div>
+              <h3 class="project-title">College Management System</h3>
+              <p class="project-desc">
+                Desktop GUI application built with Python (Tkinter) integrated with a normalized MySQL relational database to manage student records, courses, and academic workflows reliably.
+              </p>
+              <div class="badge-wrap">
+                <span class="badge">Python</span>
+                <span class="badge">Tkinter</span>
+                <span class="badge">MySQL</span>
+              </div>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub Repo →</a>
+              <a href="#projects">Live Demo →</a>
+            </div>
+          </article>
+
+          <article class="pf-card project-card">
+            <div>
+              <h3 class="project-title">Interactive Business Intelligence Dashboards</h3>
+              <p class="project-desc">
+                Suite of Tableau dashboards analyzing HR attrition, e-commerce sales KPIs, and student fee analytics, paired with full-stack React, Node.js, and React Native application builds.
+              </p>
+              <div class="badge-wrap">
+                <span class="badge">Tableau</span>
+                <span class="badge">React</span>
+                <span class="badge">Node.js</span>
+                <span class="badge">React Native</span>
+              </div>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub Repo →</a>
+              <a href="#projects">Live Demo →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience" class="pf-section">
+      <div class="pf-container">
+        <div class="pf-sec-label">04 / Experience</div>
+        <h2 class="pf-sec-title">Industry Experience</h2>
+        <div class="pf-card">
+          <h3 class="exp-role">Full-Stack Developer Intern</h3>
+          <div class="exp-meta">Production Web &amp; Application Engineering</div>
+          <ul class="exp-list">
+            <li>Designed, developed, and tested production software features across frontend interfaces and backend services.</li>
+            <li>Collaborated on API integrations, relational database queries, and UI state management for responsive web experiences.</li>
+            <li>Wrote clean, maintainable code using Git workflows and thorough functional testing prior to release.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="pf-section" style="border-bottom: none;">
+      <div class="pf-container">
+        <div class="pf-sec-label">05 / Contact</div>
+        <h2 class="pf-sec-title">Let’s Work Together</h2>
+        <div class="contact-grid">
+          <form class="pf-card" id="contactForm">
+            <div class="form-field">
+              <label for="cName">Name</label>
+              <input id="cName" name="name" type="text" required placeholder="Your name" />
+            </div>
+            <div class="form-field">
+              <label for="cEmail">Email</label>
+              <input id="cEmail" name="email" type="email" required placeholder="you@example.com" />
+            </div>
+            <div class="form-field">
+              <label for="cMessage">Message</label>
+              <textarea id="cMessage" name="message" rows="4" required placeholder="Tell me about your role, project, or idea..."></textarea>
+            </div>
+            <button type="submit" class="btn-primary">Send Message</button>
+            <p id="formStatus" style="margin: 12px 0 0; font-size: 13px; color: var(--pf-accent-2);"></p>
+          </form>
+
+          <div class="pf-card">
+            <h3 class="skill-cat-title">Direct Links</h3>
+            <p class="project-desc">
+              Open to remote and full-time software developer opportunities as well as data analytics and full-stack collaborations.
+            </p>
+            <div class="social-list">
+              <a href="mailto:jishnu.dev@example.com" class="social-link">
+                <span>Email</span>
+                <span>jishnu.dev@example.com →</span>
+              </a>
+              <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="social-link">
+                <span>GitHub</span>
+                <span>github.com →</span>
+              </a>
+              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-link">
+                <span>LinkedIn</span>
+                <span>linkedin.com →</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="pf-footer">
+      <div class="pf-container">
+        JISHNU — Field System 08 · Full-Stack Web, Data Analytics &amp; Machine Learning
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const rootEl = document.documentElement;
+      const stageEl = document.getElementById('stage');
+      const frameEl = document.getElementById('frame');
+      const modelEl = document.getElementById('model');
+      const imgA = document.getElementById('modelImgA');
+      const canvasEl = document.getElementById('modelCanvas');
+      const contourImg = document.getElementById('contourImg');
+      const tipEl = document.getElementById('tip');
+      const tipPieceEl = document.getElementById('tipPiece');
+      const specEl = document.getElementById('spec');
+      const specTitleEl = document.getElementById('specTitle');
+      const specListEl = document.getElementById('specList');
+      const specCloseEl = document.getElementById('specClose');
+
+      // 1. Media URLs
+      const cloudA = 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261121_020044_2a50481c-2879-4750-9ba5-f6e6e1c4237e.png';
+      const cloudB = 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261121_020045_d3d98f0d-73d5-4c45-b4eb-72294778af75.png';
+      const urlA = 'https://images.higgs.ai/?default=1&output=webp&url=' + encodeURIComponent(cloudA) + '&w=2048&q=85';
+      const urlB = 'https://images.higgs.ai/?default=1&output=webp&url=' + encodeURIComponent(cloudB) + '&w=2048&q=85';
+
+      imgA.crossOrigin = 'anonymous';
+      imgA.src = urlA;
+
+      // Contour texture via marching squares over 3-octave value noise
+      function buildContourDataUrl() {
+        const W = 1440, H = 900, step = 12;
+        const cols = Math.floor(W / step) + 1;
+        const rows = Math.floor(H / step) + 1;
+
+        function hash2(ix, iy, seed) {
+          let n = Math.sin(ix * 127.1 + iy * 311.7 + seed * 74.7) * 43758.5453123;
+          return n - Math.floor(n);
+        }
+
+        function valueNoise(x, y, scale, seed) {
+          const sx = x / scale;
+          const sy = y / scale;
+          const ix = Math.floor(sx);
+          const iy = Math.floor(sy);
+          const fx = sx - ix;
+          const fy = sy - iy;
+          const ux = fx * fx * (3 - 2 * fx);
+          const uy = fy * fy * (3 - 2 * fy);
+          const a = hash2(ix, iy, seed);
+          const b = hash2(ix + 1, iy, seed);
+          const c = hash2(ix, iy + 1, seed);
+          const d = hash2(ix + 1, iy + 1, seed);
+          return a + (b - a) * ux + (c - a) * uy + (a - b - c + d) * ux * uy;
+        }
+
+        const field = new Float32Array(cols * rows);
+        for (let r = 0; r < rows; r++) {
+          const py = r * step;
+          for (let c = 0; c < cols; c++) {
+            const px = c * step;
+            const v =
+              valueNoise(px, py, 260, 1) * 0.65 +
+              valueNoise(px, py, 120, 2) * 0.25 +
+              valueNoise(px, py, 55, 3) * 0.10;
+            field[r * cols + c] = v;
+          }
+        }
+
+        const groups = [[], [], [], []];
+        const isoLevels = [];
+        for (let lv = 0.30; lv <= 0.8001; lv += 0.03) {
+          isoLevels.push(Number(lv.toFixed(4)));
+        }
+
+        const edgeTable = [
+          [],
+          [[0, 3]],
+          [[0, 1]],
+          [[1, 3]],
+          [[1, 2]],
+          [[0, 1], [2, 3]],
+          [[0, 2]],
+          [[2, 3]],
+          [[2, 3]],
+          [[0, 2]],
+          [[0, 3], [1, 2]],
+          [[1, 2]],
+          [[1, 3]],
+          [[0, 1]],
+          [[0, 3]],
+          []
+        ];
+
+        function edgePt(e, x0, y0, v0, v1, v2, v3, iso) {
+          const t = (a, b) => {
+            const d = b - a;
+            return Math.abs(d) < 1e-6 ? 0.5 : Math.max(0, Math.min(1, (iso - a) / d));
+          };
+          if (e === 0) return [x0 + t(v0, v1) * step, y0];
+          if (e === 1) return [x0 + step, y0 + t(v1, v2) * step];
+          if (e === 2) return [x0 + t(v3, v2) * step, y0 + step];
+          return [x0, y0 + t(v0, v3) * step];
+        }
+
+        for (const iso of isoLevels) {
+          for (let r = 0; r < rows - 1; r++) {
+            const y0 = r * step;
+            for (let c = 0; c < cols - 1; c++) {
+              const x0 = c * step;
+              const v0 = field[r * cols + c];
+              const v1 = field[r * cols + c + 1];
+              const v2 = field[(r + 1) * cols + c + 1];
+              const v3 = field[(r + 1) * cols + c];
+
+              let mask = 0;
+              if (v0 >= iso) mask |= 1;
+              if (v1 >= iso) mask |= 2;
+              if (v2 >= iso) mask |= 4;
+              if (v3 >= iso) mask |= 8;
+
+              const segs = edgeTable[mask];
+              if (!segs || !segs.length) continue;
+
+              for (const [e1, e2] of segs) {
+                const [ax, ay] = edgePt(e1, x0, y0, v0, v1, v2, v3, iso);
+                const [bx, by] = edgePt(e2, x0, y0, v0, v1, v2, v3, iso);
+                const mx = (ax + bx) * 0.5;
+                const my = (ay + by) * 0.5;
+                const dx = (mx - W * 0.5) / (W * 0.5);
+                const dy = (my - H * 0.5) / (H * 0.5);
+                const edgeMetric = Math.max(Math.abs(dx) * 1.05, Math.abs(dy) * 0.6);
+                const w = Math.max(0, Math.min(1, (edgeMetric - 0.35) / 0.5));
+                if (w > 0.05) {
+                  let gIdx = 0;
+                  if (w >= 0.75) gIdx = 3;
+                  else if (w >= 0.5) gIdx = 2;
+                  else if (w >= 0.25) gIdx = 1;
+                  groups[gIdx].push(
+                    `M${ax.toFixed(1)},${ay.toFixed(1)}L${bx.toFixed(1)},${by.toFixed(1)}`
+                  );
+                }
+              }
+            }
+          }
+        }
+
+        const opacities = [0.18, 0.36, 0.55, 0.75];
+        const groupMarkup = groups
+          .map((paths, i) =>
+            paths.length
+              ? `<g stroke="#9AA0A6" stroke-width="1" stroke-linecap="round" fill="none" stroke-opacity="${opacities[i]}"><path d="${paths.join('')}"/></g>`
+              : ''
+          )
+          .join('');
+
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" preserveAspectRatio="none">${groupMarkup}</svg>`;
+        return 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(svg)));
+      }
+
+      contourImg.src = buildContourDataUrl();
+
+      // 4. Scaling system
+      let curScale = 1;
+      let curFx = 0;
+      let curFy = 0;
+      let curK = 1;
+
+      function updateLayout() {
+        const vw = Math.max(320, window.innerWidth);
+        const vh = Math.max(320, window.innerHeight);
+        const ratio = vw / vh;
+
+        let s = 1, fx = 0, fy = 0, k = 1;
+        let tierClass = 'tier-l';
+        let clx = 0, crx = 0, tagx = 0;
+
+        rootEl.classList.remove('tier-l', 'tier-s', 'tier-p', 'hide-tags-on-narrow');
+        document.body.classList.remove('tier-l', 'tier-s', 'tier-p');
+
+        if (ratio >= 1.05 && vh >= 560) {
+          tierClass = 'tier-l';
+          s = vw / 1440;
+          fx = 0;
+          fy = ratio > 1.6 ? 0 : vh - 900 * s;
+          k = Math.min(vw / 1440, vh / 900);
+          clx = -fx / s;
+          const winR = vw / s;
+          crx = winR - 1440;
+          tagx = 0;
+        } else if (ratio >= 1.05 && vh < 560) {
+          tierClass = 'tier-s';
+          s = vh / 900;
+          fx = 0.64 * vw - 700 * s;
+          fy = 0;
+          k = s;
+          const colw = Math.max(190, Math.min(330, fx + 300 * s - 32));
+          document.documentElement.style.setProperty('--colw', colw.toFixed(1) + 'px');
+          const colR = 16 + colw;
+          const winR = vw / s - fx / s;
+          clx = -fx / s;
+          crx = winR - 1440;
+          tagx = Math.max(0, (colR - fx) / s + 16 / s - 255);
+          if (vw < 700) {
+            rootEl.classList.add('hide-tags-on-narrow');
+          }
+        } else {
+          tierClass = 'tier-p';
+          const cardEl = document.querySelector('.card');
+          const hintEl = document.querySelector('.hint');
+          const cardH = cardEl ? cardEl.offsetHeight : 110;
+          const hintH = hintEl ? hintEl.offsetHeight : 64;
+          const stackTop = 64 + cardH + 10;
+          const stackBottom = stackTop + hintH + 12;
+          document.documentElement.style.setProperty('--stack-top', stackTop + 'px');
+
+          s = Math.min(vw / 420, Math.max(0.15, (vh - stackBottom) / 780), (vw / 900) * 1.9);
+          fx = vw / 2 - 705 * s;
+          fy = vh - 900 * s;
+          k = Math.min(1, vw / 900);
+          const winR = vw / s - fx / s;
+          clx = -fx / s;
+          crx = winR - 1440;
+          tagx = Math.max(0, (16 - fx) / s + 16 / s - 255);
+          if (vw < 640) {
+            rootEl.classList.add('hide-tags-on-narrow');
+          }
+        }
+
+        curScale = s;
+        curFx = fx;
+        curFy = fy;
+        curK = k;
+
+        rootEl.classList.add(tierClass);
+        document.body.classList.add(tierClass);
+        rootEl.style.setProperty('--s', s.toFixed(6));
+        rootEl.style.setProperty('--fx', fx.toFixed(2) + 'px');
+        rootEl.style.setProperty('--fy', fy.toFixed(2) + 'px');
+        rootEl.style.setProperty('--k', k.toFixed(6));
+        rootEl.style.setProperty('--clx', clx.toFixed(2) + 'px');
+        rootEl.style.setProperty('--crx', crx.toFixed(2) + 'px');
+        rootEl.style.setProperty('--tagx', tagx.toFixed(2) + 'px');
+
+        // Refit wordmark in S and P tiers
+        const wmSolid = document.querySelector('.wm-type.band');
+        const wmEl = document.getElementById('wm');
+        if (tierClass === 'tier-s' || tierClass === 'tier-p') {
+          const leftBound = tierClass === 'tier-s' ? (16 + parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--colw') || 240)) / s : 0;
+          const rightBound = vw / s - fx / s;
+          const avail = Math.max(200, rightBound - leftBound - 40);
+          const fontSize = 326 * Math.min(1, avail / 1280);
+          const wmLeft = leftBound + 20 + (avail - fontSize * 3.92) * 0.5 - 0.0755 * fontSize;
+          const wmTop = 131 - 0.107 * fontSize;
+          wmEl.style.left = wmLeft.toFixed(2) + 'px';
+          wmEl.style.top = wmTop.toFixed(2) + 'px';
+          if (wmSolid) wmSolid.style.fontSize = fontSize.toFixed(2) + 'px';
+        } else {
+          wmEl.style.left = '70px';
+          wmEl.style.top = '96px';
+          if (wmSolid) wmSolid.style.fontSize = '326px';
+        }
+
+        if (glRenderer && glRenderer.resize) {
+          glRenderer.resize();
+        }
+      }
+
+      window.addEventListener('resize', updateLayout);
+      updateLayout();
+
+      // 6.2 Kit pieces
+      const KIT_PIECES = [
+        {
+          name: 'PYTHON',
+          hit: (x, y) => x >= 592 && x <= 818 && y >= 200 && y <= 300,
+          specs: [
+            'Smoked anti-fog lens',
+            'Wraps under the hood',
+            'Beads and sheds rain'
+          ]
+        },
+        {
+          name: 'HTML',
+          hit: (x, y) => x >= 624 && x <= 792 && y >= 300 && y <= 420,
+          specs: [
+            'Washable mesh shell',
+            'Swap-in filter insert',
+            'Magnetic quick release'
+          ]
+        },
+        {
+          name: 'AI',
+          hit: (x, y) => {
+            const dx = (x - 705) / 150;
+            const dy = (y - 235) / 180;
+            return dx * dx + dy * dy <= 1;
+          },
+          specs: [
+            'Three-point adjust',
+            'Wired brim holds shape',
+            'Glove-friendly cord locks'
+          ]
+        },
+        {
+          name: 'CSS',
+          hit: (x, y) => {
+            const inBag = x >= 585 && x <= 915 && y >= 590 && y <= 900;
+            const inStrap = x >= 505 && x <= 640 && y >= 470 && y <= 640;
+            return inBag || inStrap;
+          },
+          specs: [
+            'Welded roll-top body',
+            'Four litre volume',
+            'One-hand buckle release'
+          ]
+        },
+        {
+          name: 'Data Science',
+          hit: (x, y) => {
+            if (!(y > 420 && x >= 270 && x <= 1125)) return false;
+            const dx = (x - 697) / 440;
+            const dy = (y - 930) / 520;
+            return dx * dx + dy * dy <= 1;
+          },
+          specs: [
+            'Three-layer membrane',
+            'Fully taped seams',
+            'Pit zips for airflow'
+          ]
+        }
+      ];
+
+      function clientToFrame(clientX, clientY) {
+        const rect = stageEl.getBoundingClientRect();
+        const sx = clientX - rect.left;
+        const sy = clientY - rect.top;
+        return {
+          x: (sx - curFx) / curScale,
+          y: (sy - curFy) / curScale
+        };
+      }
+
+      function findPieceAt(fx, fy) {
+        for (const p of KIT_PIECES) {
+          if (p.hit(fx, fy)) return p;
+        }
+        return null;
+      }
+
+      let activeSpecPiece = null;
+
+      function positionTip(clientX, clientY) {
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+        let tx = clientX + 18;
+        let ty = clientY + 16;
+        const tw = tipEl.offsetWidth || 160;
+        const th = tipEl.offsetHeight || 48;
+        if (tx + tw > vw - 10) tx = clientX - tw - 14;
+        if (ty + th > vh - 10) ty = clientY - th - 14;
+        tipEl.style.left = Math.max(8, tx) + 'px';
+        tipEl.style.top = Math.max(8, ty) + 'px';
+      }
+
+      function showTip(piece, clientX, clientY) {
+        if (!piece) {
+          tipEl.classList.remove('visible');
+          return;
+        }
+        tipPieceEl.textContent = piece.name;
+        tipEl.classList.add('visible');
+        positionTip(clientX, clientY);
+      }
+
+      function openSpec(piece, clientX, clientY) {
+        activeSpecPiece = piece.name;
+        specTitleEl.textContent = piece.name;
+        specListEl.innerHTML = piece.specs.map((s) => `<li>${s}</li>`).join('');
+
+        if (window.innerWidth < 640) {
+          specEl.style.left = '50%';
+          specEl.style.top = 'auto';
+          specEl.style.bottom = '18px';
+          specEl.style.transform = 'translateX(-50%) translateY(0)';
+        } else {
+          specEl.style.bottom = 'auto';
+          const w = 260;
+          const h = specEl.offsetHeight || 190;
+          let left = (clientX || window.innerWidth * 0.5) + 20;
+          if (left + w > window.innerWidth - 12) {
+            left = Math.max(12, (clientX || window.innerWidth * 0.5) - w - 20);
+          }
+          let top = (clientY || window.innerHeight * 0.5) - h * 0.5;
+          top = Math.max(12, Math.min(window.innerHeight - h - 12, top));
+          specEl.style.left = left + 'px';
+          specEl.style.top = top + 'px';
+        }
+        specEl.classList.add('open');
+      }
+
+      function closeSpec() {
+        activeSpecPiece = null;
+        specEl.classList.remove('open');
+      }
+
+      specCloseEl.addEventListener('click', closeSpec);
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeSpec();
+      });
+
+      document.querySelectorAll('.kit-tag').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const name = btn.dataset.piece;
+          const piece = KIT_PIECES.find((p) => p.name === name);
+          if (piece) openSpec(piece, e.clientX, e.clientY);
+        });
+      });
+
+      // 6.3 Magnetic repel parallax
+      let targetPx = 0, targetPy = 0;
+      let curPx = 0, curPy = 0;
+      let parallaxRaf = 0;
+      let lastParallaxTs = 0;
+
+      const parallaxTargets = {
+        chev: document.querySelectorAll('[data-parallax="chev"]'),
+        tags: document.querySelectorAll('[data-parallax="tags"]'),
+        deco: document.querySelectorAll('[data-parallax="deco"]'),
+        wm: document.querySelectorAll('[data-parallax="wm"]'),
+        glass: document.querySelectorAll('[data-parallax="glass"]'),
+        tex: document.querySelectorAll('[data-parallax="tex"]'),
+        hud: document.querySelectorAll('[data-parallax="hud"]')
+      };
+
+      function applyParallax() {
+        if (reducedMotion) return;
+        const x = curPx;
+        const y = curPy;
+
+        parallaxTargets.chev.forEach((el) => {
+          el.style.translate = `${(-x * 24).toFixed(2)}px ${(-y * 24 * 0.7).toFixed(2)}px`;
+        });
+        parallaxTargets.tags.forEach((el) => {
+          el.style.translate = `${(-x * 20).toFixed(2)}px ${(-y * 20 * 0.7).toFixed(2)}px`;
+        });
+        parallaxTargets.deco.forEach((el) => {
+          el.style.translate = `${(-x * 18).toFixed(2)}px ${(-y * 18 * 0.7).toFixed(2)}px`;
+        });
+        parallaxTargets.wm.forEach((el) => {
+          el.style.translate = `${(-x * 14).toFixed(2)}px ${(-y * 14 * 0.7).toFixed(2)}px`;
+        });
+        parallaxTargets.glass.forEach((el) => {
+          el.style.translate = `${(-x * 9).toFixed(2)}px ${(-y * 9 * 0.7).toFixed(2)}px`;
+        });
+        parallaxTargets.tex.forEach((el) => {
+          el.style.translate = `${(-x * 8 * curK).toFixed(2)}px ${(-y * 8 * 0.7 * curK).toFixed(2)}px`;
+        });
+        parallaxTargets.hud.forEach((el) => {
+          el.style.translate = `${(-x * 7 * curK).toFixed(2)}px ${(-y * 7 * 0.7 * curK).toFixed(2)}px`;
+        });
+      }
+
+      function stepParallax(ts) {
+        if (reducedMotion) return;
+        if (!lastParallaxTs) lastParallaxTs = ts;
+        const dt = Math.min(64, ts - lastParallaxTs);
+        lastParallaxTs = ts;
+
+        const alpha = 1 - Math.exp(-dt / 220);
+        curPx += (targetPx - curPx) * alpha;
+        curPy += (targetPy - curPy) * alpha;
+        applyParallax();
+
+        const settled =
+          Math.abs(targetPx - curPx) < 0.0005 &&
+          Math.abs(targetPy - curPy) < 0.0005;
+
+        if (!settled) {
+          parallaxRaf = requestAnimationFrame(stepParallax);
+        } else {
+          curPx = targetPx;
+          curPy = targetPy;
+          applyParallax();
+          parallaxRaf = 0;
+          lastParallaxTs = 0;
+        }
+      }
+
+      function scheduleParallax() {
+        if (reducedMotion || parallaxRaf) return;
+        lastParallaxTs = 0;
+        parallaxRaf = requestAnimationFrame(stepParallax);
+      }
+
+      // 6.1 WebGL Unmask Trail
+      let glRenderer = null;
+
+      function initWebGL(texA, texB) {
+        if (reducedMotion) return null;
+        const gl = canvasEl.getContext('webgl', { alpha: true, premultipliedAlpha: true });
+        if (!gl) return null;
+
+        const trailCanvas = document.createElement('canvas');
+        trailCanvas.width = 360;
+        trailCanvas.height = 239;
+        const tCtx = trailCanvas.getContext('2d');
+        tCtx.fillStyle = '#000000';
+        tCtx.fillRect(0, 0, 360, 239);
+
+        let energy = 0;
+        let trailRaf = 0;
+        let lastTrailTs = 0;
+        let prevTrailPt = null;
+        const startTime = performance.now();
+
+        const vsSource = `
+          attribute vec2 aPos;
+          varying vec2 vUv;
+          void main() {
+            vUv = vec2(aPos.x * 0.5 + 0.5, 0.5 - aPos.y * 0.5);
+            gl_Position = vec4(aPos, 0.0, 1.0);
+          }
+        `;
+
+        const fsSource = `
+          precision mediump float;
+          varying vec2 vUv;
+          uniform sampler2D uTexA;
+          uniform sampler2D uTexB;
+          uniform sampler2D uTrail;
+          uniform float uTime;
+          uniform vec2 uTrailPx;
+
+          float hash21(vec2 p) {
+            p = fract(p * vec2(123.34, 456.21));
+            p += dot(p, p + 45.32);
+            return fract(p.x * p.y);
+          }
+
+          float vnoise(vec2 p) {
+            vec2 i = floor(p);
+            vec2 f = fract(p);
+            vec2 u = f * f * (3.0 - 2.0 * f);
+            float a = hash21(i);
+            float b = hash21(i + vec2(1.0, 0.0));
+            float c = hash21(i + vec2(0.0, 1.0));
+            float d = hash21(i + vec2(1.0, 1.0));
+            return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
+          }
+
+          void main() {
+            vec4 colA = texture2D(uTexA, vUv);
+            vec4 colB = texture2D(uTexB, vUv);
+            float a = max(colA.a, colB.a);
+
+            float nz = vnoise(vUv * vec2(14.0, 9.3) + uTime * vec2(0.35, -0.2)) * 0.55
+                     + vnoise(vUv * vec2(34.0, 22.0) - uTime * 0.5) * 0.45;
+
+            float tCenter = texture2D(uTrail, vUv).r;
+            float tr = tCenter + (nz - 0.5) * 0.16;
+
+            float m = smoothstep(0.40, 0.47, tr);
+            vec3 rgb = mix(colA.rgb, colB.rgb, m);
+
+            vec2 ox = vec2(1.6 / uTrailPx.x, 0.0);
+            vec2 oy = vec2(0.0, 1.6 / uTrailPx.y);
+            float dx = texture2D(uTrail, vUv + ox).r - texture2D(uTrail, vUv - ox).r;
+            float dy = texture2D(uTrail, vUv + oy).r - texture2D(uTrail, vUv - oy).r;
+            float grad = length(vec2(dx, dy));
+            float edge = smoothstep(0.012, 0.07, grad);
+
+            float glow = edge * (1.0 - smoothstep(0.0, 0.2, abs(tr - 0.43)));
+            float line = edge * smoothstep(0.405, 0.43, tr) * (1.0 - smoothstep(0.43, 0.455, tr));
+
+            vec3 red = vec3(0.878, 0.192, 0.247);
+            rgb = mix(rgb, red, glow * 0.78);
+            rgb = mix(rgb, vec3(1.0, 0.86, 0.87), line * 0.9);
+            rgb += red * (glow * glow) * 0.25;
+
+            gl_FragColor = vec4(rgb * a, a);
+          }
+        `;
+
+        function compileShader(type, src) {
+          const sh = gl.createShader(type);
+          gl.shaderSource(sh, src);
+          gl.compileShader(sh);
+          if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
+            return null;
+          }
+          return sh;
+        }
+
+        const vs = compileShader(gl.VERTEX_SHADER, vsSource);
+        const fs = compileShader(gl.FRAGMENT_SHADER, fsSource);
+        if (!vs || !fs) return null;
+
+        const prog = gl.createProgram();
+        gl.attachShader(prog, vs);
+        gl.attachShader(prog, fs);
+        gl.linkProgram(prog);
+        if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return null;
+
+        gl.useProgram(prog);
+
+        const buf = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+        gl.bufferData(
+          gl.ARRAY_BUFFER,
+          new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]),
+          gl.STATIC_DRAW
+        );
+        const aPos = gl.getAttribLocation(prog, 'aPos');
+        gl.enableVertexAttribArray(aPos);
+        gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
+
+        function makeTexture(source, isTrail) {
+          const tex = gl.createTexture();
+          gl.bindTexture(gl.TEXTURE_2D, tex);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+          if (source) {
+            gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, source);
+          } else if (isTrail) {
+            gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 360, 239, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+          }
+          return tex;
+        }
+
+        const tA = makeTexture(texA, false);
+        const tB = makeTexture(texB, false);
+        const tTrail = makeTexture(null, true);
+
+        gl.uniform1i(gl.getUniformLocation(prog, 'uTexA'), 0);
+        gl.uniform1i(gl.getUniformLocation(prog, 'uTexB'), 1);
+        gl.uniform1i(gl.getUniformLocation(prog, 'uTrail'), 2);
+        gl.uniform2f(gl.getUniformLocation(prog, 'uTrailPx'), 360.0, 239.0);
+
+        gl.enable(gl.BLEND);
+        gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+
+        function resize() {
+          const dpr = Math.min(2, window.devicePixelRatio || 1);
+          const w = Math.round(Math.min(2048, 1440 * curScale * dpr));
+          const h = Math.round(w * (956 / 1440));
+          if (canvasEl.width !== w || canvasEl.height !== h) {
+            canvasEl.width = w;
+            canvasEl.height = h;
+          }
+          gl.viewport(0, 0, canvasEl.width, canvasEl.height);
+        }
+
+        resize();
+        modelEl.classList.add('gl');
+
+        function drawFrame() {
+          gl.clearColor(0, 0, 0, 0);
+          gl.clear(gl.COLOR_BUFFER_BIT);
+
+          gl.activeTexture(gl.TEXTURE0);
+          gl.bindTexture(gl.TEXTURE_2D, tA);
+          gl.activeTexture(gl.TEXTURE1);
+          gl.bindTexture(gl.TEXTURE_2D, tB);
+          gl.activeTexture(gl.TEXTURE2);
+          gl.bindTexture(gl.TEXTURE_2D, tTrail);
+          gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, trailCanvas);
+
+          gl.uniform1f(gl.getUniformLocation(prog, 'uTime'), (performance.now() - startTime) * 0.001);
+          gl.drawArrays(gl.TRIANGLES, 0, 6);
+        }
+
+        drawFrame();
+
+        function stampBlob(x, y, r) {
+          const grad = tCtx.createRadialGradient(x, y, 0, x, y, r);
+          grad.addColorStop(0, 'rgba(255,255,255,0.9)');
+          grad.addColorStop(0.6, 'rgba(255,255,255,0.55)');
+          grad.addColorStop(1, 'rgba(255,255,255,0)');
+          tCtx.save();
+          tCtx.globalCompositeOperation = 'lighter';
+          tCtx.fillStyle = grad;
+          tCtx.beginPath();
+          tCtx.arc(x, y, r, 0, Math.PI * 2);
+          tCtx.fill();
+          tCtx.restore();
+        }
+
+        function addPoint(frameX, frameY, isNewStroke) {
+          const tx = (frameX / 1440) * 360;
+          const ty = ((frameY + 28) / 956) * 239;
+
+          if (isNewStroke || !prevTrailPt) {
+            prevTrailPt = { x: tx, y: ty };
+            stampBlob(tx, ty, 24);
+          } else {
+            const dx = tx - prevTrailPt.x;
+            const dy = ty - prevTrailPt.y;
+            const d = Math.hypot(dx, dy);
+            if (d > 70) {
+              prevTrailPt = { x: tx, y: ty };
+              stampBlob(tx, ty, 24);
+            } else {
+              const r = 24 + 10 * Math.min(1, d / 18);
+              const step = Math.max(1, r * 0.25);
+              const steps = Math.max(1, Math.ceil(d / step));
+              for (let i = 1; i <= steps; i++) {
+                const frac = i / steps;
+                stampBlob(prevTrailPt.x + dx * frac, prevTrailPt.y + dy * frac, r);
+              }
+              prevTrailPt = { x: tx, y: ty };
+            }
+          }
+
+          energy = 1;
+          if (!trailRaf) {
+            lastTrailTs = 0;
+            trailRaf = requestAnimationFrame(stepTrail);
+          }
+        }
+
+        function stepTrail(ts) {
+          if (!lastTrailTs) lastTrailTs = ts;
+          const dt = Math.min(64, ts - lastTrailTs);
+          lastTrailTs = ts;
+
+          tCtx.save();
+          tCtx.globalCompositeOperation = 'source-over';
+          tCtx.fillStyle = `rgba(0,0,0,${(1 - Math.pow(0.05, dt / 850)).toFixed(4)})`;
+          tCtx.fillRect(0, 0, 360, 239);
+          tCtx.restore();
+
+          energy *= Math.pow(0.05, dt / 900);
+          drawFrame();
+
+          if (energy > 0.004) {
+            trailRaf = requestAnimationFrame(stepTrail);
+          } else {
+            tCtx.fillStyle = '#000000';
+            tCtx.fillRect(0, 0, 360, 239);
+            drawFrame();
+            energy = 0;
+            prevTrailPt = null;
+            trailRaf = 0;
+            lastTrailTs = 0;
+          }
+        }
+
+        return { resize, addPoint };
+      }
+
+      // Pointer interactions on stage
+      let pointerIsDown = false;
+
+      stageEl.addEventListener('pointerdown', (e) => {
+        pointerIsDown = true;
+        const pt = clientToFrame(e.clientX, e.clientY);
+        if (glRenderer) {
+          glRenderer.addPoint(pt.x, pt.y, true);
+        }
+        const piece = findPieceAt(pt.x, pt.y);
+        if (piece) {
+          openSpec(piece, e.clientX, e.clientY);
+        } else if (activeSpecPiece) {
+          closeSpec();
+        }
+      });
+
+      stageEl.addEventListener('pointermove', (e) => {
+        const rect = stageEl.getBoundingClientRect();
+        if (!reducedMotion) {
+          targetPx = Math.max(-1, Math.min(1, ((e.clientX - rect.left) / rect.width) * 2 - 1));
+          targetPy = Math.max(-1, Math.min(1, ((e.clientY - rect.top) / rect.height) * 2 - 1));
+          scheduleParallax();
+        }
+
+        const pt = clientToFrame(e.clientX, e.clientY);
+        const allowTrail = e.pointerType === 'mouse' || pointerIsDown;
+        if (allowTrail && glRenderer) {
+          glRenderer.addPoint(pt.x, pt.y, false);
+        }
+
+        if (e.pointerType === 'mouse') {
+          const piece = findPieceAt(pt.x, pt.y);
+          stageEl.style.cursor = piece ? 'pointer' : 'crosshair';
+          showTip(piece, e.clientX, e.clientY);
+        }
+      });
+
+      stageEl.addEventListener('pointerleave', () => {
+        pointerIsDown = false;
+        showTip(null);
+        if (!reducedMotion) {
+          targetPx = 0;
+          targetPy = 0;
+          scheduleParallax();
+        }
+      });
+
+      window.addEventListener('pointerup', () => {
+        pointerIsDown = false;
+      });
+
+      window.addEventListener('pointercancel', () => {
+        pointerIsDown = false;
+        if (!reducedMotion) {
+          targetPx = 0;
+          targetPy = 0;
+          scheduleParallax();
+        }
+      });
+
+      // 7. Opening sequence
+      const ldEl = document.getElementById('ld');
+      const ldStripsEl = document.getElementById('ldStrips');
+      const ldWordEl = document.getElementById('ldWord');
+      const ldWordWrapEl = document.getElementById('ldWordWrap');
+      const ldBarEl = document.getElementById('ldBar');
+      const wmSlicesEl = document.getElementById('wmSlices');
+
+      function forceDone() {
+        rootEl.classList.add('done');
+        if (ldEl) ldEl.classList.add('gone');
+      }
+
+      if (reducedMotion) {
+        forceDone();
+      } else {
+        // 10 horizontal strips
+        for (let i = 0; i < 10; i++) {
+          const strip = document.createElement('div');
+          strip.className = 'ld-strip';
+          strip.dataset.idx = String(i);
+          ldStripsEl.appendChild(strip);
+        }
+
+        // Pixel word "JISHNU"
+        const wordText = 'JISHNU';
+        wordText.split('').forEach((ch, idx) => {
+          const span = document.createElement('span');
+          span.className = 'ld-char' + (idx === 0 ? ' first-char' : '');
+          span.textContent = ch;
+          if (idx === 0) {
+            const ghost = document.createElement('span');
+            ghost.className = 'ghost';
+            ghost.textContent = ch;
+            span.appendChild(ghost);
+          }
+          ldWordEl.appendChild(span);
+
+          setTimeout(() => {
+            span.classList.add('flicker');
+          }, 40 + idx * 70);
+
+          if (idx === 0) {
+            setTimeout(() => {
+              span.classList.add('jump');
+              setTimeout(() => span.classList.remove('jump'), 120);
+            }, 300);
+          }
+        });
+
+        // Progress bar 0 -> 0.8 in 0-420ms
+        requestAnimationFrame(() => {
+          ldBarEl.style.transform = 'scaleX(0.8)';
+        });
+
+        const minWaitPromise = new Promise((res) => setTimeout(res, 420));
+        const fontsPromise = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+
+        function loadImageCORS(src) {
+          return new Promise((resolve) => {
+            const im = new Image();
+            im.crossOrigin = 'anonymous';
+            im.onload = () => resolve(im);
+            im.onerror = () => resolve(null);
+            im.src = src;
+          });
+        }
+
+        const imgAPromise = loadImageCORS(urlA);
+        const imgBPromise = loadImageCORS(urlB);
+
+        const failsafeTimer = setTimeout(forceDone, 5000);
+
+        Promise.all([minWaitPromise, fontsPromise, imgAPromise, imgBPromise]).then(([, , loadedA, loadedB]) => {
+          clearTimeout(failsafeTimer);
+          if (!loadedA) imgA.src = urlA;
+          if (loadedA && loadedB) {
+            glRenderer = initWebGL(loadedA, loadedB);
+          }
+
+          ldBarEl.classList.add('fast-finish');
+
+          setTimeout(() => {
+            // T = ready + 90
+            ldWordWrapEl.style.opacity = '0';
+            ldBarEl.style.opacity = '0';
+
+            const strips = ldStripsEl.querySelectorAll('.ld-strip');
+            strips.forEach((st, idx) => {
+              const delay = Math.floor(Math.random() * 170);
+              const dir = idx % 2 === 0 ? '-104%' : '104%';
+              setTimeout(() => {
+                st.style.transform = `translateX(${dir})`;
+              }, delay);
+            });
+
+            // 6 wordmark slices at T + 60
+            setTimeout(() => {
+              const sliceOffsets = [-90, 75, -120, 60, -55, 110];
+              for (let j = 0; j < 6; j++) {
+                const sl = document.createElement('span');
+                sl.className = 'wm-type slice anim-slice-in';
+                sl.textContent = 'JISHNU';
+                const topPct = (j / 6) * 100;
+                const botPct = ((5 - j) / 6) * 100;
+                sl.style.clipPath = `inset(${topPct.toFixed(2)}% 0 ${botPct.toFixed(2)}% 0)`;
+                sl.style.setProperty('--slice-from', sliceOffsets[j] + 'px');
+                sl.style.animationDelay = (j * 25) + 'ms';
+                wmSlicesEl.appendChild(sl);
+              }
+            }, 60);
+
+            // Solid wordmark at T + 440, remove slices at T + 520
+            setTimeout(() => {
+              rootEl.classList.add('done');
+              const solidEl = document.querySelector('[data-hud="wmSolid"]');
+              if (solidEl) {
+                solidEl.style.opacity = '1';
+              }
+              setTimeout(() => {
+                wmSlicesEl.remove();
+              }, 80);
+            }, 440);
+
+            // Model fade in at T + 120
+            setTimeout(() => {
+              modelEl.classList.remove('rv');
+              modelEl.classList.add('anim-model-in');
+            }, 120);
+
+            // Chevrons at T + 180 / T + 240
+            const chevLEl = document.getElementById('chevL');
+            const chevTREl = document.getElementById('chevTR');
+            setTimeout(() => {
+              chevLEl.classList.remove('rv');
+              chevLEl.classList.add('anim-chev-l');
+            }, 180);
+            setTimeout(() => {
+              chevTREl.classList.remove('rv');
+              chevTREl.classList.add('anim-chev-r');
+            }, 240);
+
+            // HUD items at T + 360 + i * 55
+            const hudOrder = ['logo', 'nav', 'deco', 'g1', 'g2', 'tag1', 'tag2', 'brackets', 'card', 'hint'];
+            hudOrder.forEach((key, i) => {
+              setTimeout(() => {
+                const els = document.querySelectorAll(`[data-hud="${key}"]`);
+                els.forEach((el) => {
+                  el.classList.remove('rv');
+                  if (key === 'nav') {
+                    el.classList.add('anim-fade-only');
+                  } else {
+                    const dy = (key === 'card' || key === 'hint') ? '14px' : '8px';
+                    el.style.setProperty('--hud-dy', dy);
+                    el.classList.add('anim-hud-up');
+                  }
+                });
+              }, 360 + i * 55);
+            });
+
+            // Loader removed at T + 700
+            setTimeout(() => {
+              ldEl.classList.add('gone');
+            }, 700);
+          }, 90);
+        });
+      }
+
+      // Portfolio contact form handler
+      const contactForm = document.getElementById('contactForm');
+      const formStatus = document.getElementById('formStatus');
+      if (contactForm && formStatus) {
+        contactForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const nameVal = document.getElementById('cName').value.trim();
+          formStatus.textContent = `Thanks, ${nameVal || 'there'} — your message has been noted locally.`;
+          contactForm.reset();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

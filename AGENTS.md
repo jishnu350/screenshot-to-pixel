@@ -39,3 +39,4 @@ use the editor.
 - Contact must never report successful delivery until a real delivery mechanism is configured; pending contact data is displayed explicitly.
 - Use the shared contact-details module for the public email and encoded mailto messages; visitors send through their own email app, so the website never claims delivery.
 - Keep report-backed project data and supported skills in a browser-safe content module, and distinguish R² from classification accuracy; this preserves factual interpretation across portfolio views.
+- The home page embeds the user-supplied static page public/home.html verbatim; keep its content unchanged as the user requested.
